@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Barlow Condensed', system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    margin: 0;
+    background-color: #bfe4ff;
+    color: #1f1738;
+    overflow-x: hidden;
+  }
+}
+
+.font-pixel {
+  font-family: 'Silkscreen', monospace;
+}
+
+.font-arcade {
+  font-family: 'Press Start 2P', monospace;
+}
+
+.font-condensed {
+  font-family: 'Barlow Condensed', sans-serif;
+}
+
+/* Smooth continuous horizontal marquee inside pink bars */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 22s linear infinite;
+}
+
+.marquee-container:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+/* 3D card flip helpers */
+.perspective-1400 {
+  perspective: 1400px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Pixel-stepped button border shadow */
+.pixel-btn-shadow {
+  box-shadow:
+    0 4px 0 0 #ff4b98,
+    0 -4px 0 0 #ff4b98,
+    4px 0 0 0 #ff4b98,
+    -4px 0 0 0 #ff4b98,
+    0 8px 0 0 rgba(44, 38, 128, 0.18);
+}
+
+.pixel-btn-shadow:active {
+  transform: translateY(3px);
+  box-shadow:
+    0 4px 0 0 #ff4b98,
+    0 -4px 0 0 #ff4b98,
+    4px 0 0 0 #ff4b98,
+    -4px 0 0 0 #ff4b98;
+}
+
+/* Subtle dot-matrix mask for 2026 PORTFOLIO */
+.dot-matrix-overlay {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.32) 1px, transparent 1px);
+  background-size: 4px 4px;
+}
+
+/* Gentle idle sway for lanyard after drop */
+@keyframes lanyard-sway {
+  0%, 100% {
+    transform: rotate(-1.2deg);
+  }
+  50% {
+    transform: rotate(1.2deg);
+  }
+}
+
+.animate-lanyard-sway {
+  transform-origin: top center;
+  animation: lanyard-sway 5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-lanyard-sway {
+    animation: none;
+  }
+}
