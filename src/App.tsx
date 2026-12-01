@@ -21,23 +21,23 @@ import {
 const QUEST_MODALS: Record<string, QuestDetail> = {
   paws: {
     id: 'paws',
-    code: 'QUEST 02',
-    title: 'PAWS & PANS',
-    discipline: 'Brand Identity · Cookbook',
+    code: 'PAWS & PANS',
+    title: 'FINAL WEBSITE DESIGN',
+    discipline: 'UI/UX · Mobile & Web',
     description:
-      'PAWS & PANS — Cookbook for your furry friends. Vintage red-and-white gingham identity featuring a custom scalloped crest and hand-drawn chef dog illustration.',
-    imageSrc: '/assets/figma/quest_paws_pans_exact.png',
-    imageAlt: 'Paws and Pans cookbook for your furry friends',
+      'PAWS & PANS — Homemade dog recipe booklet & interactive mobile recipe companion with voice-guided cooking steps and custom recipe builder.',
+    imageSrc: '/assets/aistudio/Image_01-12-26_at_2.30_PM_1cdbe535.png',
+    imageAlt: 'Paws and Pans mobile website screens and QR code',
   },
   poster: {
     id: 'poster',
     code: 'QUEST 03',
-    title: 'POSTER',
-    discipline: 'Poster Design · Typography',
+    title: 'JUGNI — POSTER DESIGN',
+    discipline: 'Digital Collage · Typography',
     description:
-      'Expressive cultural poster combining sculptural Goddess Durga imagery, Devanagari lettering, and layered atmospheric color.',
-    imageSrc: '/assets/figma/quest_poster_exact.png',
-    imageAlt: 'Cultural graphic design poster',
+      'An experimental digital collage exploring Indian cultural imagery through layers of classical dance, mythology, ornamental patterns, and Devanagari typography.',
+    imageSrc: '/assets/aistudio/Image_01-12-26_at_2.18_PM_3a1c2e4e.png',
+    imageAlt: 'Jugni experimental cultural poster design',
   },
 };
 
@@ -59,6 +59,8 @@ export default function App() {
   const aboutRef = useRef<HTMLElement>(null);
   const questsRef = useRef<HTMLElement>(null);
   const cheeseRef = useRef<HTMLElement>(null);
+  const pawsRef = useRef<HTMLElement>(null);
+  const posterRef = useRef<HTMLElement>(null);
   const footerRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -192,9 +194,9 @@ export default function App() {
                 </div>
                 <div className="w-full aspect-square rounded-[14px] overflow-hidden bg-[#D8D8D8]">
                   <img
-                    src="/assets/figma/childhood_photo_clean.png"
+                    src="/assets/aistudio/image_fcb13e02.png"
                     alt="Monochrome halftone childhood portrait of Ridhima"
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-cover object-center"
                     referrerPolicy="no-referrer"
                   />
                 </div>
@@ -455,7 +457,7 @@ export default function App() {
                   type="button"
                   onClick={() => {
                     playQuestSound();
-                    setActiveModalQuest(QUEST_MODALS.paws);
+                    scrollToSection(pawsRef);
                   }}
                   className="w-full aspect-[92/78] rounded-[18px] overflow-hidden shadow-[0_14px_28px_rgba(38,31,122,0.22)] hover:-translate-y-2 transition-transform duration-200 cursor-pointer bg-white"
                 >
@@ -470,7 +472,7 @@ export default function App() {
                   type="button"
                   onClick={() => {
                     playQuestSound();
-                    setActiveModalQuest(QUEST_MODALS.paws);
+                    scrollToSection(pawsRef);
                   }}
                   className="mt-5 bg-[#FF64A6] hover:bg-[#F04B92] text-white rounded-full px-7 py-2 shadow-md transition-colors cursor-pointer text-center"
                 >
@@ -485,13 +487,13 @@ export default function App() {
                   type="button"
                   onClick={() => {
                     playQuestSound();
-                    setActiveModalQuest(QUEST_MODALS.poster);
+                    scrollToSection(posterRef);
                   }}
                   className="w-full aspect-[3/3.8] rounded-[34px] overflow-hidden shadow-[0_14px_28px_rgba(38,31,122,0.24)] bg-[#5E0A2C] p-3.5 hover:-translate-y-2 transition-transform duration-200 cursor-pointer"
                 >
                   <div className="w-full h-full rounded-[20px] overflow-hidden bg-white">
                     <img
-                      src="/assets/figma/quest_poster_exact.png"
+                      src="/assets/aistudio/Image_01-12-26_at_2.18_PM_3a1c2e4e.png"
                       alt="Quest 03 graphic design poster"
                       className="w-full h-full object-cover"
                       referrerPolicy="no-referrer"
@@ -502,7 +504,7 @@ export default function App() {
                   type="button"
                   onClick={() => {
                     playQuestSound();
-                    setActiveModalQuest(QUEST_MODALS.poster);
+                    scrollToSection(posterRef);
                   }}
                   className="mt-5 bg-[#FF64A6] hover:bg-[#F04B92] text-white rounded-full px-8 py-2 shadow-md transition-colors cursor-pointer text-center"
                 >
@@ -574,73 +576,272 @@ export default function App() {
           </div>
         </div>
 
-        {/* Lower Section: FLIP THE CARD (Say Cheese <-> ABC) + Footer */}
-        <footer
-          ref={footerRef}
-          id="footer-section"
-          className="relative w-full pt-12 pb-12"
-        >
+        {/* Lower Cheese Quest: FLIP THE CARD (Say Cheese <-> ABC) */}
+        <div className="relative w-full pt-10 pb-16">
           <img
             src="/assets/figma/sky_bg_seamless.png"
-            alt="Pixel clouds sky footer backdrop"
+            alt="Pixel clouds sky backdrop"
             className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none"
             referrerPolicy="no-referrer"
           />
 
           <div className="relative z-10 max-w-[1100px] mx-auto px-5 sm:px-10">
-            <div className="flex justify-center mb-14">
+            <div className="flex justify-center">
               <CheeseFlipCard />
             </div>
+          </div>
+        </div>
+      </section>
 
-            <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-8 pt-6 border-t-2 border-white/50">
-              <div>
-                <h3 className="font-pixel text-[#FF62A4] text-xl sm:text-3xl leading-snug mb-3">
-                  THANK YOU FOR
-                  <br />
-                  PLAYING!
+      {/* =================================================================== */}
+      {/* PAGE 7: PAWS & PANS                                                 */}
+      {/* =================================================================== */}
+      <section
+        ref={pawsRef}
+        id="paws-pans-section"
+        className="relative w-full overflow-hidden"
+      >
+        <MarqueeBar items={[{ label: 'PAWS & PANS' }]} />
+
+        <div className="relative w-full pt-10 pb-16">
+          <img
+            src="/assets/figma/meadow_bg_seamless.png"
+            alt="Pixel sky and meadow backdrop for Paws and Pans"
+            className="absolute inset-0 w-full h-full object-cover object-bottom pointer-events-none select-none"
+            referrerPolicy="no-referrer"
+          />
+
+          <div className="relative z-10 max-w-[1100px] mx-auto px-5 sm:px-10">
+            {/* PAWS & PANS Pink Pill Title */}
+            <div className="inline-block bg-[#FF64A6] rounded-full px-7 py-2 shadow-sm mb-6">
+              <h2 className="font-pixel text-[#2C2680] text-lg sm:text-2xl tracking-wider">
+                PAWS &amp; PANS
+              </h2>
+            </div>
+
+            {/* Mission Brief + Pixel Paws */}
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center mb-10">
+              <div className="md:col-span-9">
+                <h3 className="font-pixel text-[#2C2680] text-lg sm:text-2xl tracking-wide mb-3">
+                  MISSION BRIEF
                 </h3>
-                <div className="flex flex-wrap items-center gap-3 font-pixel text-[#2C2680] text-sm sm:text-base">
-                  <span>LETS CONNECT</span>
-                  <button
-                    type="button"
-                    onClick={handleConnectClick}
-                    className="inline-flex items-center gap-2 text-[#FF62A4] hover:text-[#E64D8E] transition-colors cursor-pointer"
-                  >
-                    <Instagram className="w-5 h-5" />
-                    <span className="text-[#2C2680] underline decoration-[#FF62A4] underline-offset-4">
-                      @RIISOTTO.404
-                    </span>
-                  </button>
-                  {copiedHandle && (
-                    <span className="font-pixel text-[10px] text-[#2C2680] bg-[#FFF28F] px-2 py-0.5 rounded">
-                      COPIED!
-                    </span>
-                  )}
+                <div className="rounded-[34px] border-[4px] sm:border-[5px] border-[#D36C90] bg-[#FDF5FA]/75 backdrop-blur-sm px-6 sm:px-8 py-5 sm:py-6 shadow-[0_14px_30px_rgba(74,40,70,0.12)]">
+                  <p className="font-pixel text-[#1E1929] text-xs sm:text-[15px] leading-[1.7] tracking-wide">
+                    PAWS &amp; PANS IS A HOMEMADE DOG RECIPE BOOKLET &amp; WEBSITE
+                    DESIGNED FOR URBAN PET PARENTS.
+                    <br />
+                    IT FOCUSES ON CREATING A BALANCE BETWEEN EMOTIONAL BONDING AND SAFE,
+                    HEALTHY FEEDING THROUGH SIMPLE AND CULTURALLY FAMILIAR RECIPES.
+                  </p>
                 </div>
               </div>
 
-              <div className="flex flex-col items-start sm:items-end">
+              <div className="md:col-span-3 flex justify-center md:justify-end">
+                <img
+                  src="/assets/figma/paws_pixel_cluster.png"
+                  alt="Floating pixel pink paw prints"
+                  className="w-[105px] sm:w-[130px] h-auto select-none pointer-events-none drop-shadow-[0_6px_12px_rgba(255,100,166,0.28)]"
+                  style={{ imageRendering: 'pixelated' }}
+                  referrerPolicy="no-referrer"
+                />
+              </div>
+            </div>
+
+            {/* Font Exploration + Color Palette Cards */}
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 items-center mb-12">
+              <div className="md:col-span-5 flex justify-center">
+                <div className="w-full rounded-xl overflow-hidden shadow-[0_14px_28px_rgba(38,31,122,0.18)] border-2 border-white/60 bg-[#962225]">
+                  <img
+                    src="/assets/figma/paws_font_exploration.png"
+                    alt="Paws and Pans primary and secondary font exploration"
+                    className="w-full h-auto block"
+                    referrerPolicy="no-referrer"
+                  />
+                </div>
+              </div>
+
+              <div className="md:col-span-7 flex justify-center">
+                <div className="w-full rounded-xl overflow-hidden shadow-[0_14px_28px_rgba(38,31,122,0.18)] border-2 border-white/60 bg-[#DDD7C8]">
+                  <img
+                    src="/assets/figma/paws_color_palette.png"
+                    alt="Paws and Pans color palette exploration"
+                    className="w-full h-auto block"
+                    referrerPolicy="no-referrer"
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* FINAL DESIGN Section */}
+            <div>
+              <div className="inline-block bg-[#FF64A6] rounded-full px-7 py-2 shadow-sm mb-6">
+                <h3 className="font-pixel text-[#2C2680] text-lg sm:text-2xl tracking-wider">
+                  FINAL DESIGN
+                </h3>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => {
+                  playQuestSound();
+                  setActiveModalQuest(QUEST_MODALS.paws);
+                }}
+                aria-label="Enlarge Paws and Pans website mobile screens"
+                className="w-full rounded-2xl overflow-hidden shadow-[0_16px_36px_rgba(38,31,122,0.2)] border-[3px] border-white/75 bg-[#FFD6E6] hover:scale-[1.01] transition-transform cursor-pointer block"
+              >
+                <img
+                  src="/assets/aistudio/Image_01-12-26_at_2.30_PM_1cdbe535.png"
+                  alt="Paws and Pans final website mobile screens and QR code"
+                  className="w-full h-auto block"
+                  referrerPolicy="no-referrer"
+                />
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* =================================================================== */}
+      {/* PAGE 8: POSTER DESIGN                                               */}
+      {/* =================================================================== */}
+      <section
+        ref={posterRef}
+        id="poster-design-section"
+        className="relative w-full overflow-hidden"
+      >
+        <MarqueeBar items={[{ label: 'POSTER DESIGN' }]} />
+
+        <div className="relative w-full pt-10 pb-16">
+          <img
+            src="/assets/figma/meadow_bg_seamless.png"
+            alt="Pixel sky and meadow backdrop for Poster Design"
+            className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none"
+            referrerPolicy="no-referrer"
+          />
+
+          <div className="relative z-10 max-w-[1100px] mx-auto px-5 sm:px-10">
+            <div className="inline-block bg-[#FF64A6] rounded-full px-7 py-2 shadow-sm mb-7">
+              <h2 className="font-pixel text-[#2C2680] text-lg sm:text-2xl tracking-wider">
+                POSTER DESIGN
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-8 sm:gap-10 items-center">
+              {/* Left: Translucent Pink Description Card + Made With Ai */}
+              <div className="md:col-span-6">
+                <div className="rounded-[28px] bg-[#FF7CB5]/70 backdrop-blur-sm border-2 border-white/45 px-6 sm:px-8 py-7 sm:py-8 shadow-[0_16px_32px_rgba(44,38,128,0.18)] text-white">
+                  <p className="font-condensed text-xl sm:text-[23px] font-semibold leading-[1.45] mb-6 drop-shadow-[0_1px_1px_rgba(0,0,0,0.12)]">
+                    An experimental digital collage exploring Indian cultural imagery
+                    through layers of classical dance, mythology and ornamental patterns. I
+                    experimented with textures, grain, overlays, colour treatments and
+                    image blending to create a vintage-inspired, surreal aesthetic.
+                  </p>
+                  <p className="font-condensed text-xl sm:text-[23px] font-semibold leading-[1.45] mb-7 drop-shadow-[0_1px_1px_rgba(0,0,0,0.12)]">
+                    Created by digitally layering cut-out images and experimenting with
+                    Photoshop brushes, blending modes, grain textures and colour overlays.
+                  </p>
+                  <div className="flex items-center gap-4">
+                    <span className="font-condensed text-xl sm:text-2xl font-bold tracking-wide">
+                      made with :
+                    </span>
+                    <img
+                      src="/assets/figma/icon_ai_clean.png"
+                      alt="Adobe Illustrator"
+                      className="w-12 h-12 sm:w-14 sm:h-14 object-contain drop-shadow-md"
+                      referrerPolicy="no-referrer"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {/* Right: High-Res Jugni Poster */}
+              <div className="md:col-span-6 flex justify-center md:justify-end">
                 <button
                   type="button"
                   onClick={() => {
-                    playContinueSound();
-                    scrollToSection(heroRef);
+                    playQuestSound();
+                    setActiveModalQuest(QUEST_MODALS.poster);
                   }}
-                  aria-label="Game Over Continue - Scroll back to start"
-                  className="cursor-pointer hover:scale-105 transition-transform focus-visible:outline-4 focus-visible:outline-[#FF62A4] rounded-lg"
+                  aria-label="Enlarge Jugni poster design"
+                  className="w-full max-w-[400px] rounded-[22px] overflow-hidden shadow-[0_18px_38px_rgba(38,31,122,0.24)] border-2 border-white/60 hover:-translate-y-1.5 transition-transform duration-200 cursor-pointer bg-white"
                 >
                   <img
-                    src="/assets/figma/game_over_exact.png"
-                    alt="GAME OVER CONTINUE?"
-                    className="w-[155px] sm:w-[195px] h-auto"
+                    src="/assets/aistudio/Image_01-12-26_at_2.18_PM_3a1c2e4e.png"
+                    alt="Jugni experimental digital collage poster"
+                    className="w-full h-auto block"
                     referrerPolicy="no-referrer"
                   />
                 </button>
               </div>
             </div>
           </div>
-        </footer>
+        </div>
       </section>
+
+      {/* =================================================================== */}
+      {/* FOOTER: THANK YOU FOR PLAYING / GAME OVER CONTINUE?                 */}
+      {/* =================================================================== */}
+      <footer
+        ref={footerRef}
+        id="footer-section"
+        className="relative w-full pt-12 pb-12 overflow-hidden"
+      >
+        <img
+          src="/assets/figma/sky_bg_seamless.png"
+          alt="Pixel clouds sky footer backdrop"
+          className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none"
+          referrerPolicy="no-referrer"
+        />
+
+        <div className="relative z-10 max-w-[1100px] mx-auto px-5 sm:px-10">
+          <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-8 pt-4">
+            <div>
+              <h3 className="font-pixel text-[#FF62A4] text-xl sm:text-3xl leading-snug mb-3">
+                THANK YOU FOR
+                <br />
+                PLAYING!
+              </h3>
+              <div className="flex flex-wrap items-center gap-3 font-pixel text-[#2C2680] text-sm sm:text-base">
+                <span>LETS CONNECT</span>
+                <button
+                  type="button"
+                  onClick={handleConnectClick}
+                  className="inline-flex items-center gap-2 text-[#FF62A4] hover:text-[#E64D8E] transition-colors cursor-pointer"
+                >
+                  <Instagram className="w-5 h-5" />
+                  <span className="text-[#2C2680] underline decoration-[#FF62A4] underline-offset-4">
+                    @RIISOTTO.404
+                  </span>
+                </button>
+                {copiedHandle && (
+                  <span className="font-pixel text-[10px] text-[#2C2680] bg-[#FFF28F] px-2 py-0.5 rounded">
+                    COPIED!
+                  </span>
+                )}
+              </div>
+            </div>
+
+            <div className="flex flex-col items-start sm:items-end">
+              <button
+                type="button"
+                onClick={() => {
+                  playContinueSound();
+                  scrollToSection(heroRef);
+                }}
+                aria-label="Game Over Continue - Scroll back to start"
+                className="cursor-pointer hover:scale-105 transition-transform focus-visible:outline-4 focus-visible:outline-[#FF62A4] rounded-lg"
+              >
+                <img
+                  src="/assets/figma/game_over_exact.png"
+                  alt="GAME OVER CONTINUE?"
+                  className="w-[155px] sm:w-[195px] h-auto"
+                  referrerPolicy="no-referrer"
+                />
+              </button>
+            </div>
+          </div>
+        </div>
+      </footer>
 
       {/* Modal for Quest 02 & Quest 03 */}
       <QuestModal
